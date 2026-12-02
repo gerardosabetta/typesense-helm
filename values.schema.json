@@ -920,7 +920,7 @@
         },
         "resetPeersOnError": {
           "default": true,
-          "description": "Pass `--reset-peers-on-error` so Typesense resets its peer list when a peer error occurs. Disable on stable clusters to avoid extra Raft membership churn during catch-up",
+          "description": "Pass `--reset-peers-on-error`. A node with no Raft leader re-reads the nodes file every 10s and resets its peers to the resolved IPs if they changed. Keep this on in Kubernetes: after all pods restart with new IPs, a cluster without it stays leaderless until manual recovery.",
           "title": "resetPeersOnError",
           "type": "boolean"
         },
